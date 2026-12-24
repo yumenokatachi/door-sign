@@ -194,6 +194,29 @@ if (typeof module !== 'undefined') module.exports = { pfLevelsOf, pfKey, PF_MAXL
 
 </script>
 <script>
+// ---- dspal.js ----
+// ===== ドアサイン用の色（palette.js の すぐ後に読む。お客さんの画面と変換ツールで共通） =====
+// palette.js（ドット絵・アニメ版。0.08mm の段）は変えずに、ここで ドアサインの 0.1mm の段に 置きかえる。段 2 = 0.2mm、3 = 0.3mm
+// 2026-12-24 のテスト板（samples/testprint_0.1-0.2-0.3mm_2026-12-24.jpg）の結果（ユーザーが決めた）：
+//   0.1mm は使わない。スロット 2・4・10・11・16（薄茶・肌色・赤・オレンジ・黒）は 0.2 と 0.3 が同じ色 → 0.2mm だけ
+// 色 [0.2mm, 0.3mm] = 今回の写真の色（キラキラの反射を除き、板の白を 画面の白 #F6F6F2、板の黒を #18181C にそろえた）と、2026-12-05 の写真の色（palette.js の look。0.2mm は 0.16 と 0.24 の間）の平均。
+// 光の強い写真1枚だけだと 色が明るく出すぎるため。黒は今までの色、肌色は 白とびするので 2026-12-05 の 0.16mm の色のまま
+const DS_PAL = {
+  K: ['#18181C'], U: ['#F2C7A5'], S: ['#FFF3E9'], R: ['#F8300B'], O: ['#FFA438'],
+  H: ['#BCCBCF', '#ACC1C9'], N: ['#D8633B', '#D15E3F'], M: ['#13AA7F', '#149C72'], G: ['#6AFE7F', '#3FFF71'], B: ['#1072D4', '#115DCA'],
+  P: ['#FF6DA9', '#FF60A1'], V: ['#7C7ED6', '#6D73D4'], Y: ['#FFE120', '#FFDD21'], L: ['#3ED8E6', '#36CEDA'],
+};
+PF_PALETTE.splice(0, PF_PALETTE.length, ...PF_PALETTE.filter(p => p.fil === 'W'));
+for (const f of PF_FILAMENTS) {
+  const h = DS_PAL[f.id]; if (!h) continue;
+  f.levels = h.map((_, i) => i + 2); f.look = [h[0], h[0], h[h.length - 1]]; f.hex = h[h.length - 1]; f.rgb = pfHexRgb(f.hex);
+  h.forEach((hex, i) => { const rgb = pfHexRgb(hex); PF_PALETTE.push({ key: f.id + (i + 2), fil: f.id, level: i + 2, rgb, hex: hex.toLowerCase(), lab: pfRgb2Lab(rgb) }); });
+  // 使わない段のキー（前の見本・前の注文コード）は、使える いちばん近い段に読みかえる（例 'N1' → 'N2'、'R3' → 'R2'）
+  for (let L = 1; L <= 5; L++) PF_BY_KEY[f.id + L] = PF_PALETTE.find(p => p.key === f.id + Math.min(Math.max(L, 2), h.length + 1));
+}
+
+</script>
+<script>
 // ---- dsgeom.js ----
 // 自動コピー（tools/copy-shared.js。元: anime-figure/src/afprint.js）
 function afEDT(seed, W, H) {
@@ -384,7 +407,7 @@ if (typeof module !== 'undefined') module.exports = { DS_PARTS };
 //   文字 { t, fn, z:大きさ, x, y, r, a:乗っているバーの番号（0 = 自由）, x:バーに沿った位置, y:バーから浮かせる高さ（自由の時は まん中の x, y）, sp:字間, bd:太さ, c, cc:[1文字ずつの色], cp:[1文字ずつの [横 mm, 上 mm, 角度]（字の向きから見て）], o, oc }
 const DS_W = 250, DS_H = 150, DS_MAXW = 220, DS_MIN = 1.2;
 const DS_LIMW = 215, DS_LIMH = 75; // 注文できる 最大の寸法 mm（2026-12-24）。DS_MAXW は 部品1つの幅の上限（古いコードも そのまま読めるように 残す）
-const DS_LV = 0.1; // 層の高さ mm（すべての層。色の1段＝1層。色の番号は palette.js と同じで、厚みだけ ドアサイン用）
+const DS_LV = 0.1; // 層の高さ mm（すべての層。色の1段＝1層。色は dspal.js：2 = 0.2mm、3 = 0.3mm だけ使う）
 const DS_T = 1; // 基本の厚み mm（元のトイレの STL と同じ）
 const DS_VER = 2, DS_PREFIX = 'DS1-';
 // バーの形。h の意味：アーチ = 両はしが下がる量（マイナスで反対向き）、波 = 波の高さ、ほか = 下までの高さ
@@ -428,7 +451,7 @@ function dsNorm(d) {
   const out = { v: DS_VER, it: [], br: d.br ? 1 : 0, n: String(d.n || '').slice(0, 30) }, ids = new Set();
   for (const i of src.slice(0, 60)) {
     if (!i) continue;
-    const b = { x: dsNum(i.x, -140, 140, 0), y: dsNum(i.y, -90, 90, 0), r: dsNum(i.r, -360, 360, 0), c: dsCol(i.c, 'K1') }, o = { o: dsNum(i.o, 0, 5, 0), oc: dsCol(i.oc, 'W') };
+    const b = { x: dsNum(i.x, -140, 140, 0), y: dsNum(i.y, -90, 90, 0), r: dsNum(i.r, -360, 360, 0), c: dsCol(i.c, 'K2') }, o = { o: dsNum(i.o, 0, 5, 0), oc: dsCol(i.oc, 'W') };
     if (dsHas(DS_BARS, i.b)) { const D = DS_BARS[i.b]; let id = Math.round(dsNum(i.id, 1, 999, 0)); if (!id || ids.has(id)) { id = 1; while (ids.has(id)) id++; } ids.add(id); out.it.push({ b: i.b, id, ...b, w: dsNum(i.w, 10, DS_MAXW, D.w), h: D.hn ? dsNum(i.h, D.h0, D.h1, D.h) : 0, k: dsNum(i.k, 2, 8, 3.6), ...(i.b === 'vine' ? { l: dsCol(i.l, b.c) } : {}) }); }
     else if (dsHas(DS_PARTS, i.p)) out.it.push({ p: i.p, ...b, ...o, s: dsNum(i.s, 0.3, 3, 1), m: i.m ? 1 : 0 });
     else if (typeof i.t === 'string') { const s = dsClean(i.t); if (!s) continue; out.it.push({ t: s, fn: dsHas(DS_FONTS, i.fn) ? i.fn : 'maru', z: dsNum(i.z, 6, 90, 24), a: Math.round(dsNum(i.a, 0, 999, 0)), sp: dsNum(i.sp, -5, 20, 0), b_: 0, ...b, ...o, bd: dsNum(i.bd ?? i.b, 0, 2, 0), cc: Array.isArray(i.cc) ? Array.from(s).map((_, k) => dsCol(i.cc[k], null)) : [], ...dsCp(s, i.cp) }); }
@@ -1225,7 +1248,7 @@ function addItem(i) {
 // いちばん下のバー
 const lowest = () => bars().reduce((a, b) => !a || dsOn(b, 0).y > dsOn(a, 0).y ? b : a, null);
 function addBar(k, h) {
-  const D = DS_BARS[k], L = lowest(), c = L ? L.c : 'K1'; if (!L) return addItem({ b: k, x: 0, y: DS_BOX[k] ? -10 : 0, h, c });
+  const D = DS_BARS[k], L = lowest(), c = L ? L.c : 'K2'; if (!L) return addItem({ b: k, x: 0, y: DS_BOX[k] ? -10 : 0, h, c });
   if (DS_BOX[k]) { const w = lim(Math.min(D.w, dsSpan(L) * 1.7), 40, DS_LIMW); return addItem({ b: k, x: L.x, y: L.y + dsCurve(L, w / 2), w, h: h || D.h, k: L.k, c }); } // 上のはしが いちばん下のバーに つながる
   return addItem({ b: k, x: L.x, y: lim(dsOn(L, 0).y + 14, -60, 66), w: Math.min(D.w, L.w), h: k === 'ring' ? 40 : undefined, k: L.k, c });
 }
