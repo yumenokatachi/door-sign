@@ -23,17 +23,19 @@ button.pri{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:70
 button.del{color:var(--ng)}
 :focus-visible{outline:3px solid #e0a13a;outline-offset:2px}
 #stage{min-width:0;display:flex;flex-direction:column;padding:14px;gap:10px;overflow:auto}
-#wall{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line);flex:none;width:100%;max-width:calc((100dvh - 260px)*250/150);margin:0 auto}
+#view{position:relative;flex:none;width:100%;max-width:calc((100dvh - 170px)*250/150);margin:0 auto}
+#wall{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
 #cv{display:block;width:100%;touch-action:none;cursor:default}
 #c3{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}#c3:active{cursor:grabbing}#c3:focus-visible{outline-offset:-3px}
-#v2 output{min-width:46px;text-align:center;font-size:13px;font-variant-numeric:tabular-nums}
-#v2,#v3{display:flex;gap:6px;align-items:center}#v2 span,#v3 span{margin-right:auto;font-size:13px;line-height:1.35;color:var(--sub)}#v2 button,#v3 button{min-height:34px;padding:2px 12px;font-size:13px;flex:none}
+#size,#doorb,.vb{position:absolute;z-index:2;background:rgba(255,253,249,.9);border:1px solid var(--line);border-radius:8px}
+#size{left:8px;top:8px;padding:3px 10px;line-height:1.35;font-weight:700;pointer-events:none;font-variant-numeric:tabular-nums}#size small{display:block;font-weight:400;font-size:11px;color:var(--sub)}#size.ng{background:var(--ngb);border-color:var(--ng)}#size.ng,#size.ng small{color:var(--ng)}
+#doorb{right:8px;top:8px;display:flex;align-items:center;gap:8px;padding:4px 12px 4px 5px;font-size:14px}#doorb canvas{width:30px;height:30px;border-radius:5px;border:1px solid var(--line)}#doorb i{width:8px;height:8px;border:solid var(--sub);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+#walls{position:absolute;z-index:6;right:8px;top:54px;width:min(372px,calc(100% - 16px));display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px #0004}
+#walls button{padding:4px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;line-height:1.25}#walls canvas{width:100%;height:44px;object-fit:cover;border-radius:5px;display:block}
+.vb{right:8px;bottom:8px;display:flex;align-items:center;gap:4px;padding:4px}.vb button{min-height:36px;min-width:38px;padding:2px 9px;font-size:13px}.vb output{min-width:42px;text-align:center;font-size:13px;font-variant-numeric:tabular-nums}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 #status{padding:8px 12px;border-radius:8px;background:var(--ac2);color:var(--ac);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 #status.ng{background:var(--ngb);color:var(--ng)}#status button{min-height:34px;padding:3px 12px}
-#size{color:var(--sub);font-variant-numeric:tabular-nums}
-#wname{margin-left:auto;color:var(--sub);font-size:14px}
-#walls{display:flex;gap:6px;overflow-x:auto;flex:none;padding:3px;scrollbar-width:thin}#walls button{width:52px;height:52px;min-height:0;padding:0;flex:none;overflow:hidden;border:1px solid var(--line)}#walls canvas{width:100%;height:100%;display:block}#walls button.on{outline:3px solid var(--ac);outline-offset:0}
 #side{border-left:1px solid var(--line);background:var(--card);display:flex;flex-direction:column;min-height:0}
 #tabs{display:flex;border-bottom:1px solid var(--line);flex:none}
 #tabs button{flex:1;border:0;border-radius:0;border-bottom:3px solid transparent;background:none;padding:8px 2px;font-size:14px;white-space:nowrap}
@@ -61,9 +63,9 @@ textarea{height:96px;font-size:13px;word-break:break-all}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw}#toast.on{opacity:1}
 @media(max-width:820px){
  body{display:flex;flex-direction:column}
- #v2 span,#v3 span{font-size:11px}#v2 button,#v3 button{padding:2px 8px}#v2 #zi,#v2 #zo{min-width:40px}#walls button{width:44px;height:44px}#size,#wname{font-size:13px;line-height:1.3}
+ #size{left:6px;top:6px;padding:2px 8px;font-size:13px}#size small{font-size:10px}#doorb{right:6px;top:6px;font-size:12px;padding:2px 10px 2px 4px;gap:6px}#doorb canvas{width:26px;height:26px}#walls{right:6px;top:50px}.vb{right:6px;bottom:6px;padding:3px}#status.ok{display:none}
  header{padding:4px 10px;gap:6px;flex-wrap:wrap}h1{font-size:15px;margin-right:auto}header nav{order:1;width:100%}#steps{justify-content:space-between}#steps li+li::before{margin:0 7px 0 3px}#steps button{padding:3px 10px 3px 4px;gap:5px}#steps b{width:22px;height:22px;font-size:12px}#foot{padding:6px 12px}#foot button{min-height:44px}header button{padding:4px 9px;font-size:13px}
- #stage{padding:8px;gap:6px;flex:none;overflow:visible}#wall{max-width:calc(40dvh*250/150)}
+ #stage{padding:8px;gap:6px;flex:none;overflow:visible}#view{max-width:calc(40dvh*250/150)}
  #status{font-size:13px;padding:5px 10px}#side{border-left:0;border-top:1px solid var(--line);flex:1}
  #tabs button{font-size:13px}#panel{padding:12px 12px 40px}
 }
@@ -71,12 +73,15 @@ textarea{height:96px;font-size:13px;word-break:break-all}
 </style></head><body>
 <header><h1>動物のドアサインメーカー</h1><nav aria-label="注文までの流れ"><ol id="steps"></ol></nav><button id="undo">戻す</button><button id="redo">やり直す</button></header>
 <main id="stage">
-  <div id="wall"><canvas id="cv" aria-label="ドアサインの見本。部品を押すと選べます"></canvas><canvas id="c3" hidden tabindex="0" aria-label="3Dの完成予想。なぞると回ります"></canvas></div>
-  <div id="v2"><span>2本の指かホイールで拡大・空いた所をなぞると移動</span><button id="zo" aria-label="縮小">−</button><output id="zv">100%</output><button id="zi" aria-label="拡大">＋</button><button id="zf">全体</button></div>
-  <div id="v3" hidden><span>なぞると回る・2本の指かホイールで拡大</span><button data-v="0,0">正面</button><button data-v="-0.6,0.3">ななめ</button><button data-v="3.1416,0">うら</button><button data-v="-0.3,0.06,0.145,8">扉全体</button></div>
+  <div id="view">
+    <div id="wall"><canvas id="cv" aria-label="ドアサインの見本。部品を押すと選べます"></canvas><canvas id="c3" hidden tabindex="0" aria-label="3Dの完成予想。なぞると回ります"></canvas></div>
+    <div id="size" role="status" aria-label="できあがりの寸法"></div>
+    <button id="doorb" aria-expanded="false" aria-controls="walls" aria-label="扉の種類を選ぶ"><canvas width="52" height="52"></canvas><span id="wname"></span><i></i></button>
+    <div id="walls" role="group" aria-label="扉の種類" hidden></div>
+    <div id="v2" class="vb"><button id="zo" aria-label="縮小">−</button><output id="zv">100%</output><button id="zi" aria-label="拡大">＋</button><button id="zf">全体</button></div>
+    <div id="v3" class="vb" hidden><button data-v="0,0">正面</button><button data-v="-0.6,0.3">ななめ</button><button data-v="3.1416,0">うら</button><button data-v="-0.3,0.06,0.145,8">扉全体</button></div>
+  </div>
   <div id="status" role="status"></div>
-  <div class="row"><span id="size"></span><span id="wname"></span></div>
-  <div id="walls" role="group" aria-label="扉の種類"></div>
 </main>
 <aside id="side"><nav id="tabs"></nav><div id="panel"></div><div id="foot"></div></aside>
 <div id="toast" role="status"></div>
@@ -375,6 +380,7 @@ if (typeof module !== 'undefined') module.exports = { DS_PARTS };
 //   部品 { p, x, y, s, r, m:左右反対, c, o:ふちの幅, oc:ふちの色 }
 //   文字 { t, fn, z:大きさ, x, y, r, a:乗っているバーの番号（0 = 自由）, x:バーに沿った位置, y:バーから浮かせる高さ（自由の時は まん中の x, y）, sp:字間, bd:太さ, c, cc:[1文字ずつの色], cp:[1文字ずつの [横 mm, 上 mm, 角度]（字の向きから見て）], o, oc }
 const DS_W = 250, DS_H = 150, DS_MAXW = 220, DS_MIN = 1.2;
+const DS_LIMW = 215, DS_LIMH = 75; // 注文できる 最大の寸法 mm（2026-12-24）。DS_MAXW は 部品1つの幅の上限（古いコードも そのまま読めるように 残す）
 const DS_LV = 0.1; // 層の高さ mm（すべての層。色の1段＝1層。色の番号は palette.js と同じで、厚みだけ ドアサイン用）
 const DS_T = 1; // 基本の厚み mm（元のトイレの STL と同じ）
 const DS_VER = 2, DS_PREFIX = 'DS1-';
@@ -552,7 +558,7 @@ function dsCheck(d, fix) {
   const r = { w: 0, h: 0, out: false, bad: [], badMask: null, segs: [], W, H, res, own: a, L, mask };
   if (x1 < 0) return r;
   r.w = (x1 - x0 + 1) * res; r.h = (y1 - y0 + 1) * res; r.box = [x0 * res - DS_W / 2, y0 * res - DS_H / 2, r.w, r.h];
-  r.out = x0 === 0 || y0 === 0 || x1 === W - 1 || y1 === H - 1 || r.w > DS_MAXW + 0.5;
+  r.out = x0 === 0 || y0 === 0 || x1 === W - 1 || y1 === H - 1; r.big = Math.round(r.w) > DS_LIMW || Math.round(r.h) > DS_LIMH;
   const mm = q => [(q % W + 0.5) * res - DS_W / 2, (Math.floor(q / W) + 0.5) * res - DS_H / 2];
   for (let pass = 0; pass < (fix ? 8 : 1); pass++) {
     // 芯：ふちから DS_NECK mm 以上 入った所
@@ -623,6 +629,17 @@ async function dsUnpack(text) {
   if (!body) throw new Error('注文コードが途中で切れているか、文字がまちがっています');
   const o = JSON.parse(await new Response(new Blob([dsUnB64(body)]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text());
   return dsNorm(o);
+}
+// 全体を 最大の寸法に入るまで 同じ割合で縮める（線の太さは そのまま。細くすると折れやすい）
+function dsShrink(d0) {
+  let d = dsNorm(JSON.parse(JSON.stringify(d0)));
+  for (let n = 0; n < 8; n++) {
+    const c = dsCheck(d, !!d.br); if (!c.w || !(c.big || c.out)) break;
+    const f = Math.min(DS_LIMW / c.w, DS_LIMH / c.h, 0.995) * 0.997, m = (o, k) => { if (typeof o[k] === 'number') o[k] = Math.round(o[k] * f * 100) / 100; };
+    for (const i of d.it) { ['x', 'y', 'sp'].forEach(k => m(i, k)); if (i.b) { m(i, 'w'); m(i, 'h'); } else if (i.p) m(i, 's'); else m(i, 'z'); if (i.cp) i.cp = i.cp.map(v => v && [Math.round(v[0] * f * 10) / 10, Math.round(v[1] * f * 10) / 10, v[2]]); }
+    d = dsNorm(d);
+  }
+  return d;
 }
 
 </script>
@@ -981,15 +998,17 @@ function problems() {
   if (st.fonts.error) p.push('書体を読みこめませんでした。インターネットにつながっているか確認してください。');
   if (st.fonts.missing.length) p.push(`「${st.fonts.missing.join('')}」は使えない文字です。別の文字にしてください。`);
   if (!c.w) p.push('まだ何も置かれていません。');
-  if (c.out) p.push(`大きすぎるか、作れる範囲からはみ出しています（横${DS_MAXW}mmまで）。`);
+  if (c.big) p.push(`大きすぎます。横${DS_LIMW}mm × 縦${DS_LIMH}mmまでにしてください（今は横${Math.round(c.w)}mm × 縦${Math.round(c.h)}mm）。`);
+  else if (c.out) p.push('作れる範囲からはみ出しています。まん中に寄せてください。');
   if (c.bad.length && (!st.d.br || c.left)) p.push(`離れているか、つなぎ目が細すぎる所が${c.bad.length}か所あります（赤い所）。`);
   return p;
 }
 function status() {
-  const p = problems(), s = $('#status'); if (!p) return; s.className = p.length ? 'ng' : ''; s.replaceChildren(p.length ? p.join(' ') : st.d.br && st.chk.segs.length ? `つなぎ棒${st.chk.segs.length}本で全部つながっています。このまま作れます。` : '全部つながっています。このまま作れます。');
+  const p = problems(), s = $('#status'); if (!p) return; s.className = p.length ? 'ng' : st.d.br ? '' : 'ok'; s.replaceChildren(p.length ? p.join(' ') : st.d.br && st.chk.segs.length ? `つなぎ棒${st.chk.segs.length}本で全部つながっています。このまま作れます。` : '全部つながっています。このまま作れます。');
+  if (st.chk.big) s.append(el('button', { onclick: () => { st.d = dsShrink(st.d); st.sel = null; st.chr = -1; commit(); panel(); touch(); } }, '全体を縮めて合わせる'));
   if (st.chk.bad.length && !st.d.br) s.append(el('button', { onclick: () => { st.d.br = 1; commit(); touch(); } }, 'つなぎ棒でつなぐ'));
   if (st.d.br) s.append(el('button', { onclick: () => { st.d.br = 0; commit(); touch(); } }, 'つなぎ棒をやめる'));
-  $('#size').textContent = st.chk.w ? `できあがり 横${Math.round(st.chk.w)}mm × 縦${Math.round(st.chk.h)}mm` : '';
+  $('#size').className = st.chk.big ? 'ng' : ''; $('#size').replaceChildren(st.chk.w ? `横${Math.round(st.chk.w)} × 縦${Math.round(st.chk.h)}mm` : '', el('small', {}, `最大 横${DS_LIMW} × 縦${DS_LIMH}mm`));
   if (st.step === 2) panel();
 }
 // ---- 3D の完成予想（手順2と3で、平面の画面に重ねて出す） ----
@@ -1083,7 +1102,7 @@ function hit(x, y) { const L = dsLayers(st.d); for (const g of [0.6, Math.min(4,
 const pts = new Map(), pos = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left - r.width / 2) / px + vw.x, (e.clientY - r.top - r.height / 2) / px + vw.y]; };
 const scr = new Map(); let grab = null; // 指の場所（画面の px）／ 最初に押した時の様子
 const lim = (v, a, b) => Math.min(b, Math.max(a, v)), r1 = v => Math.round(v * 10) / 10;
-const sizeOf = it => it.b ? it.w : it.p ? it.s : it.z, setSize = (it, v) => { if (it.b) it.w = lim(r1(v), 10, DS_MAXW); else if (it.p) it.s = lim(Math.round(v * 100) / 100, 0.3, 3); else it.z = lim(r1(v), 6, 90); };
+const sizeOf = it => it.b ? it.w : it.p ? it.s : it.z, setSize = (it, v) => { if (it.b) it.w = lim(r1(v), 10, DS_LIMW); else if (it.p) it.s = lim(Math.round(v * 100) / 100, 0.3, 3); else it.z = lim(r1(v), 6, 90); };
 const norm180 = a => ((a + 180) % 360 + 360) % 360 - 180;
 function snapRot(a) { a = norm180(a); const n = Math.round(a / 45) * 45; return Math.abs(a - n) < 3 ? norm180(n) : Math.round(a); }
 function ride(it, p, B) { const n = dsNear(B ? { it: B } : st.d, p, it.a); if (!n) return; it.a = n.b.id; it.x = Math.abs(n.s) < 1.5 ? 0 : n.s; }
@@ -1124,7 +1143,7 @@ cv.onpointermove = e => {
   if (g.k === 'cmove') { const x = p[0] - g.p[0], y = p[1] - g.p[1], c = Math.cos(g.r), n = Math.sin(g.r); setCp(it, st.chr, [lim(r1(g.v[0] + c * x + n * y), -150, 150), lim(r1(g.v[1] + n * x - c * y), -150, 150), g.v[2]]); }
   if (g.k === 'crot') setCp(it, st.chr, [g.v[0], g.v[1], snapRot(g.v[2] + (Math.atan2(p[1] - g.cy, p[0] - g.cx) - g.a) * 180 / Math.PI)]);
   if (g.k === 'cpinch' && pts.size === 2) { const [a, b] = [...pts.values()]; setCp(it, st.chr, [g.v[0], g.v[1], snapRot(g.v[2] + (Math.atan2(b[1] - a[1], b[0] - a[0]) - g.a) * 180 / Math.PI)]); }
-  if (g.k === 'size' && it.b) { const a = -it.r * Math.PI / 180, dx = p[0] - it.x, dy = p[1] - it.y, lx = Math.cos(a) * dx - Math.sin(a) * dy, ly = Math.sin(a) * dx + Math.cos(a) * dy, D = DS_BARS[it.b]; it.w = lim(r1(Math.abs(lx) * 2), 10, DS_MAXW); if (D.hn) it.h = it.b === 'arc' && Math.abs(ly) < 1.5 ? 0 : lim(r1(ly), D.h0, D.h1); bad = null; draw(); syncSl(); return; }
+  if (g.k === 'size' && it.b) { const a = -it.r * Math.PI / 180, dx = p[0] - it.x, dy = p[1] - it.y, lx = Math.cos(a) * dx - Math.sin(a) * dy, ly = Math.sin(a) * dx + Math.cos(a) * dy, D = DS_BARS[it.b]; it.w = lim(r1(Math.abs(lx) * 2), 10, DS_LIMW); if (D.hn) it.h = it.b === 'arc' && Math.abs(ly) < 1.5 ? 0 : lim(r1(ly), D.h0, D.h1); bad = null; draw(); syncSl(); return; }
   if (g.k === 'size') { setSize(it, g.s * Math.hypot(p[0] - g.cx, p[1] - g.cy) / g.l); if (!it.a) it.r = snapRot(g.r + (Math.atan2(p[1] - g.cy, p[0] - g.cx) - g.a) * 180 / Math.PI); }
   if (g.k === 'pinch' && pts.size === 2) { const [a, b] = [...pts.values()]; setSize(it, g.s * Math.hypot(a[0] - b[0], a[1] - b[1]) / g.l); if (!it.a) it.r = snapRot(g.r + (Math.atan2(b[1] - a[1], b[0] - a[0]) - g.a) * 180 / Math.PI); }
   bad = null; draw(); syncSl();
@@ -1178,7 +1197,7 @@ function panel() {
 // 手順2：仕上がりの確認
 function review() {
   const p = problems(); if (!p) return [];
-  return [p.length ? el('p', { class: 'warn' }, 'このままでは作れない所があります。「デザインを直す」を押して直してください。') : el('p', { class: 'note' }, 'よければ「次へ：注文コード」を押してください。')];
+  return [p.length ? el('p', { class: 'warn' }, 'このままでは作れない所があります。「デザインを直す」を押して直してください。') : el('p', { class: 'note' }, '絵をなぞると回り、2本の指かホイールで拡大できます。よければ「次へ：注文コード」を押してください。')];
 }
 // 前に作ったコードの続きから
 function loader() {
@@ -1188,8 +1207,8 @@ function loader() {
 if (DS_TPL_LIST) DS_TEMPLATES.splice(0, DS_TEMPLATES.length, ...DS_TPL_LIST.map(t => ({ n: t.n, d: () => clone(t.d) }))); // 直した見本の一覧があれば そちらを使う
 function tplPaint(c, d) { dsFonts(d).then(() => { const g = c.getContext('2d'), w = c.width, h = c.height; g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(dsDoorFlat('white', w, h), 0, 0); g.setTransform(w / DS_W, 0, 0, w / DS_W, w / 2, h / 2); dsPaint(g, dsLayers(d, d.br ? dsCheck(d, true).segs : [])); }); }
 function tpl() {
-  return [loader(), el('p', { class: 'note' }, '好きな見本を選んでから、文字や動物を自由に変えられます。'), el('div', { class: 'grid two' }, DS_TEMPLATES.map(t => {
-    const c = el('canvas', { width: 500, height: 300 }), d = dsNorm(t.d()), b = el('button', { onclick: () => { setDesign(t.d()); toast('「戻す」で前の形に戻せます'); } }, c, t.n);
+  return [loader(), el('p', { class: 'note' }, '好きな見本を選んでから、文字や動物を自由に変えられます。絵は2本の指かホイールで拡大でき、空いた所をなぞると動きます。'), el('div', { class: 'grid two' }, DS_TEMPLATES.map(t => {
+    const c = el('canvas', { width: 500, height: 300 }), d = dsNorm(t.d()), b = el('button', { onclick: async () => { let q = dsNorm(t.d()); await dsFonts(q); if (dsCheck(q, !!q.br).big) q = dsShrink(q); setDesign(q); toast('「戻す」で前の形に戻せます'); } }, c, t.n);
     tplPaint(c, d); return b;
   }))];
 }
@@ -1204,7 +1223,7 @@ function addItem(i) {
 const lowest = () => bars().reduce((a, b) => !a || dsOn(b, 0).y > dsOn(a, 0).y ? b : a, null);
 function addBar(k, h) {
   const D = DS_BARS[k], L = lowest(), c = L ? L.c : 'K1'; if (!L) return addItem({ b: k, x: 0, y: DS_BOX[k] ? -10 : 0, h, c });
-  if (DS_BOX[k]) { const w = lim(Math.min(D.w, dsSpan(L) * 1.7), 40, DS_MAXW); return addItem({ b: k, x: L.x, y: L.y + dsCurve(L, w / 2), w, h: h || D.h, k: L.k, c }); } // 上のはしが いちばん下のバーに つながる
+  if (DS_BOX[k]) { const w = lim(Math.min(D.w, dsSpan(L) * 1.7), 40, DS_LIMW); return addItem({ b: k, x: L.x, y: L.y + dsCurve(L, w / 2), w, h: h || D.h, k: L.k, c }); } // 上のはしが いちばん下のバーに つながる
   return addItem({ b: k, x: L.x, y: lim(dsOn(L, 0).y + 14, -60, 66), w: Math.min(D.w, L.w), h: k === 'ring' ? 40 : undefined, k: L.k, c });
 }
 const barIcon = k => { const D = DS_BARS[k], c = el('canvas', { width: 220, height: 110 }), g = c.getContext('2d'), b = dsNorm({ it: [{ b: k, h: k === 'ring' ? 60 : undefined, l: 'M2' }] }).it[0]; g.setTransform(1.05, 0, 0, 1.05, 110, k === 'ring' ? 22 : k === 'arc' ? 46 : D.h && k !== 'wave' ? 34 : 55); dsPaint(g, dsLayers({ it: [b] })); return c; };
@@ -1245,9 +1264,9 @@ function editor(it) {
   let sw;
   if (it.b) {
     const D = DS_BARS[it.b];
-    out.push(el('div', { class: 'row', style: 'margin-top:8px' }, el('button', { class: 'pri', onclick: () => addText(it) }, 'この上に文字を足す'), onBar(it).length ? el('button', { onclick: () => { const w = Math.max(...onBar(it).map(i => { const G = dsGlyphs(st.d, i); return G.length ? 2 * Math.max(Math.abs(dsLen(it, 0)), ...G.map(q => Math.hypot(q.x - it.x, 0))) + i.z : 0; })); it.w = lim(Math.round(w / ({ tub: 0.62, rect: 0.9, vine: 0.8, ring: 0.7 }[it.b] || 1) + 8), 20, DS_MAXW); commit(); panel(); touch(); } }, '文字の長さに合わせる') : null));
+    out.push(el('div', { class: 'row', style: 'margin-top:8px' }, el('button', { class: 'pri', onclick: () => addText(it) }, 'この上に文字を足す'), onBar(it).length ? el('button', { onclick: () => { const w = Math.max(...onBar(it).map(i => { const G = dsGlyphs(st.d, i); return G.length ? 2 * Math.max(Math.abs(dsLen(it, 0)), ...G.map(q => Math.hypot(q.x - it.x, 0))) + i.z : 0; })); it.w = lim(Math.round(w / ({ tub: 0.62, rect: 0.9, vine: 0.8, ring: 0.7 }[it.b] || 1) + 8), 20, DS_LIMW); commit(); panel(); touch(); } }, '文字の長さに合わせる') : null));
     out.push(el('h2', {}, 'バーの形'), el('div', { class: 'grid' }, Object.keys(DS_BARS).map(k => el('button', { class: it.b === k ? 'on' : '', onclick: () => { if (it.b === k) return; it.b = k; it.h = DS_BARS[k].h; if (k === 'vine') it.l = it.l || 'M2'; commit(); panel(); touch(); } }, barIcon(k), DS_BARS[k].n))));
-    out.push(el('h2', {}, '大きさ'), slider('長さ', 10, DS_MAXW, 1, () => it.w, v => it.w = v, 'mm')); if (D.hn) out.push(slider(D.hn, D.h0, D.h1, 0.5, () => it.h, v => it.h = v, 'mm'));
+    out.push(el('h2', {}, '大きさ'), slider('長さ', 10, DS_LIMW, 1, () => it.w, v => it.w = v, 'mm')); if (D.hn) out.push(slider(D.hn, D.h0, D.h1, 0.5, () => it.h, v => it.h = v, 'mm'));
     out.push(slider('太さ', 2, 8, 0.1, () => it.k, v => it.k = v, 'mm'), slider('かたむき', -180, 180, 1, () => norm180(it.r), v => it.r = v, '°'), el('h2', {}, 'バーの色'), colors(() => it.c, k => it.c = k));
     if (it.b === 'vine') out.push(el('h2', {}, '葉っぱの色'), colors(() => it.l, k => it.l = k));
   } else if (it.p) {
@@ -1301,9 +1320,14 @@ function order() {
 // ---- はじめ ----
 $('#walls').append(...Object.entries(DS_DOORS).map(([k, D]) => {
   const c = el('canvas', { width: 104, height: 104 }); c.getContext('2d').drawImage(dsDoorDraw(k, -80, -80, 160, 160, 104, 104), 0, 0);
-  return el('button', { title: D.n, 'aria-label': '扉：' + D.n, 'data-w': k, onclick: () => { st.wall = k; save(); wallBtns(); draw(); if (v3on) v3.draw(); } }, c);
+  return el('button', { title: D.n, 'aria-label': '扉：' + D.n, 'data-w': k, onclick: () => { st.wall = k; save(); wallBtns(); draw(); if (v3on) v3.draw(); doorList(false); $('#doorb').focus(); } }, c, el('span', {}, D.n));
 }));
-function wallBtns() { document.querySelectorAll('#walls button').forEach(b => b.classList.toggle('on', b.dataset.w === st.wall)); $('#wname').textContent = '扉：' + DS_DOORS[st.wall].n; }
+function wallBtns() { document.querySelectorAll('#walls button').forEach(b => b.classList.toggle('on', b.dataset.w === st.wall)); $('#wname').textContent = DS_DOORS[st.wall].n; const c = $('#doorb canvas'); c.getContext('2d').drawImage(document.querySelector(`#walls [data-w="${st.wall}"] canvas`), 0, 0, c.width, c.height); }
+// 扉の一覧：右上のボタンで開く。選ぶか、外を押すか、Esc で閉じる
+function doorList(on) { $('#walls').hidden = !on; $('#doorb').setAttribute('aria-expanded', on); }
+$('#doorb').onclick = () => doorList($('#walls').hidden);
+addEventListener('pointerdown', e => { if (!$('#walls').hidden && !e.target.closest('#walls,#doorb')) doorList(false); }, true);
+addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#walls').hidden) { doorList(false); $('#doorb').focus(); } });
 new ResizeObserver(draw).observe(cv);
 {
   let s = null; try { s = JSON.parse(localStorage.getItem(KEY)); } catch (e) { }
